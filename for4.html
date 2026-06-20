@@ -1,0 +1,349 @@
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Officer Login - Project Portal</title>  
+    <style>  
+        /* ===== Reset & Base ===== */  
+        * {  
+            margin: 0;  
+            padding: 0;  
+            box-sizing: border-box;  
+        }  
+
+        body {  
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;  
+            min-height: 100vh;  
+            display: flex;  
+            justify-content: center;  
+            align-items: center;  
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);  
+            padding: 20px;  
+        }  
+
+        /* ===== Login Container ===== */  
+        .login-container {  
+            width: 440px;  
+            background: rgba(255, 255, 255, 0.08);  
+            backdrop-filter: blur(20px);  
+            -webkit-backdrop-filter: blur(20px);  
+            border-radius: 24px;  
+            border: 1px solid rgba(255, 255, 255, 0.15);  
+            padding: 40px 35px 30px;  
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);  
+        }  
+
+        /* ===== Header ===== */  
+        .login-header {  
+            text-align: center;  
+            margin-bottom: 30px;  
+        }  
+
+        .login-header .icon {  
+            width: 80px;  
+            height: 80px;  
+            background: linear-gradient(135deg, #667eea, #764ba2);  
+            border-radius: 50%;  
+            display: flex;  
+            align-items: center;  
+            justify-content: center;  
+            margin: 0 auto 16px;  
+            font-size: 36px;  
+            color: #ffffff;  
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);  
+        }  
+
+        .login-header h1 {  
+            color: #ffffff;  
+            font-size: 24px;  
+            font-weight: 700;  
+        }  
+
+        .login-header p {  
+            color: rgba(255, 255, 255, 0.5);  
+            font-size: 13px;  
+            margin-top: 4px;  
+            letter-spacing: 0.5px;  
+        }  
+
+        /* ===== Form ===== */  
+        .form-group {  
+            margin-bottom: 18px;  
+        }  
+
+        .form-group label {  
+            display: block;  
+            color: rgba(255, 255, 255, 0.7);  
+            font-size: 13px;  
+            font-weight: 600;  
+            margin-bottom: 6px;  
+            letter-spacing: 0.3px;  
+        }  
+
+        .form-group label .required {  
+            color: #ff6b6b;  
+            margin-left: 2px;  
+        }  
+
+        .input-wrapper {  
+            position: relative;  
+        }  
+
+        .input-wrapper .input-icon {  
+            position: absolute;  
+            left: 14px;  
+            top: 50%;  
+            transform: translateY(-50%);  
+            font-size: 16px;  
+            color: rgba(255, 255, 255, 0.4);  
+            pointer-events: none;  
+        }  
+
+        .form-group input {  
+            width: 100%;  
+            padding: 13px 14px 13px 44px;  
+            background: rgba(255, 255, 255, 0.08);  
+            border: 1.5px solid rgba(255, 255, 255, 0.15);  
+            border-radius: 12px;  
+            color: #ffffff;  
+            font-size: 15px;  
+            outline: none;  
+            transition: all 0.3s ease;  
+        }  
+
+        .form-group input::placeholder {  
+            color: rgba(255, 255, 255, 0.3);  
+        }  
+
+        .form-group input:focus {  
+            border-color: #667eea;  
+            background: rgba(255, 255, 255, 0.12);  
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);  
+        }  
+
+        .form-group input.error {  
+            border-color: #ff6b6b;  
+        }  
+
+        .error-message {  
+            color: #ff6b6b;  
+            font-size: 12px;  
+            margin-top: 4px;  
+            display: none;  
+        }  
+
+        .error-message.show {  
+            display: block;  
+        }  
+
+        /* ===== Password Toggle ===== */  
+        .toggle-password {  
+            position: absolute;  
+            right: 14px;  
+            top: 50%;  
+            transform: translateY(-50%);  
+            background: none;  
+            border: none;  
+            color: rgba(255, 255, 255, 0.4);  
+            cursor: pointer;  
+            font-size: 16px;  
+            padding: 4px;  
+            transition: color 0.3s ease;  
+        }  
+
+        .toggle-password:hover {  
+            color: rgba(255, 255, 255, 0.8);  
+        }  
+
+        /* ===== Remember & Forgot ===== */  
+        .form-options {  
+            display: flex;  
+            justify-content: space-between;  
+            align-items: center;  
+            margin-bottom: 22px;  
+        }  
+
+        .remember-me {  
+            display: flex;  
+            align-items: center;  
+            gap: 8px;  
+            color: rgba(255, 255, 255, 0.6);  
+            font-size: 13px;  
+            cursor: pointer;  
+        }  
+
+        .remember-me input[type="checkbox"] {  
+            width: 16px;  
+            height: 16px;  
+            accent-color: #667eea;  
+            cursor: pointer;  
+        }  
+
+        .forgot-link {  
+            color: rgba(255, 255, 255, 0.5);  
+            font-size: 13px;  
+            text-decoration: none;  
+            transition: color 0.3s ease;  
+        }  
+
+        .forgot-link:hover {  
+            color: #667eea;  
+        }  
+
+        /* ===== Submit Button ===== */  
+        .btn-submit {  
+            width: 100%;  
+            padding: 14px 0;  
+            background: linear-gradient(135deg, #667eea, #764ba2);  
+            color: #ffffff;  
+            border: none;  
+            border-radius: 50px;  
+            font-size: 16px;  
+            font-weight: 600;  
+            cursor: pointer;  
+            letter-spacing: 0.5px;  
+            transition: all 0.3s ease;  
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);  
+        }  
+
+        .btn-submit:hover {  
+            transform: translateY(-3px);  
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);  
+        }  
+
+        .btn-submit:active {  
+            transform: translateY(-1px);  
+        }  
+
+        /* ===== Bottom Links ===== */  
+        .login-footer {  
+            text-align: center;  
+            margin-top: 24px;  
+            padding-top: 20px;  
+            border-top: 1px solid rgba(255, 255, 255, 0.1);  
+        }  
+
+        .login-footer p {  
+            color: rgba(255, 255, 255, 0.5);  
+            font-size: 14px;  
+        }  
+
+        .login-footer a {  
+            color: #667eea;  
+            text-decoration: none;  
+            font-weight: 600;  
+            transition: color 0.3s ease;  
+        }  
+
+        .login-footer a:hover {  
+            color: #a78bfa;  
+        }  
+
+        .back-home {  
+            display: inline-flex;  
+            align-items: center;  
+            gap: 6px;  
+            color: rgba(255, 255, 255, 0.4);  
+            text-decoration: none;  
+            font-size: 13px;  
+            margin-top: 14px;  
+            transition: color 0.3s ease;  
+        }  
+
+        .back-home:hover {  
+            color: rgba(255, 255, 255, 0.7);  
+        }  
+
+        /* ===== Success Toast ===== */  
+        .toast {  
+            position: fixed;  
+            top: 30px;  
+            left: 50%;  
+            transform: translateX(-50%) translateY(-80px);  
+            background: #2ecc71;  
+            color: #ffffff;  
+            padding: 14px 28px;  
+            border-radius: 12px;  
+            font-weight: 600;  
+            font-size: 15px;  
+            box-shadow: 0 8px 30px rgba(46, 204, 113, 0.4);  
+            opacity: 0;  
+            transition: all 0.5s ease;  
+            z-index: 999;  
+            pointer-events: none;  
+        }  
+
+        .toast.show {  
+            opacity: 1;  
+            transform: translateX(-50%) translateY(0);  
+        }  
+
+        /* ===== Responsive ===== */  
+        @media (max-width: 480px) {  
+            .login-container {  
+                width: 100%;  
+                padding: 30px 20px 24px;  
+            }  
+
+            .login-header .icon {  
+                width: 64px;  
+                height: 64px;  
+                font-size: 28px;  
+            }  
+
+            .login-header h1 {  
+                font-size: 20px;  
+            }  
+
+            .form-options {  
+                flex-direction: column;  
+                gap: 10px;  
+                align-items: flex-start;  
+            }  
+        }  
+    </style>  
+</head>  
+<body>  
+
+    <!-- ===== Success Toast ===== -->  
+    <div id="successToast" class="toast">✅ Login successful! Welcome, Officer.</div>  
+
+    <div class="login-container">  
+
+        <!-- ===== Header ===== -->  
+        <div class="login-header">  
+            <div class="icon">👮</div>  
+            <h1>Officer Login</h1>    
+        </div>  
+
+        <!-- ===== Login Form ===== -->  
+        <form "OTP" onsubmit="return handleLogin(event)">  
+
+            <!-- OTP -->  
+            <div class="form-group">  
+                <label>OTP <span class="required">*</span></label>  
+                <div class="input-wrapper">  
+                    <span class="input-icon"></span> </span>  
+                    <input type="text" id="otp" placeholder="Enter your OTP" required>  
+                </div>  
+                <div class="error-message" id="otpError">Please enter a valid OTP</div>  
+            </div>  
+
+            
+            <!-- Submit -->  
+    <a href="for5.html" class="OTP"> </a>
+        <button tpye="OTP" class="OTP-btn">--------SUBMIT OTP--------</button>
+            
+
+        </form>  
+
+        <!-- ===== Footer ===== -->  
+        <div class="login-footer">  
+            <p>you not receive an OTP? <a href="#">RESEND OTP Now</a></p>  
+            <a href="index.html" class="back-home">← Back to Homepage</a>  
+        </div>  
+
+    </div>  
+
+    

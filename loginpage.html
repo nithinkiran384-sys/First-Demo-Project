@@ -1,0 +1,204 @@
+```html
+<section class="login-page">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+.login-page{
+min-height:100vh;
+background:linear-gradient(135deg,#1e3a8a,#2563eb);
+display:flex;
+justify-content:center;
+align-items:center;
+padding:30px;
+}
+
+.container{
+width:100%;
+max-width:1000px;
+display:grid;
+grid-template-columns:1fr 1fr;
+background:#fff;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 15px 40px rgba(0,0,0,0.2);
+}
+
+.left{
+padding:50px;
+background:#0f172a;
+color:#fff;
+}
+
+.left h1{
+font-size:42px;
+margin-bottom:20px;
+}
+
+.left p{
+margin-bottom:30px;
+line-height:1.8;
+}
+
+.cta-btn{
+display:inline-block;
+padding:12px 25px;
+background:#f59e0b;
+color:#fff;
+text-decoration:none;
+border-radius:8px;
+font-weight:bold;
+margin-right:10px;
+margin-bottom:10px;
+}
+
+.right{
+padding:50px;
+}
+
+.form-title{
+text-align:center;
+margin-bottom:25px;
+color:#1e3a8a;
+}
+
+input,
+textarea{
+width:100%;
+padding:14px;
+margin-bottom:15px;
+border:1px solid #ddd;
+border-radius:8px;
+}
+
+.login-btn{
+width:100%;
+padding:14px;
+background:#2563eb;
+color:#fff;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+}
+
+.contact-btn{
+width:100%;
+padding:14px;
+background:#10b981;
+color:#fff;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+margin-top:10px;
+}
+
+.actions{
+display:flex;
+gap:10px;
+margin-top:20px;
+flex-wrap:wrap;
+}
+
+.action-link{
+flex:1;
+text-align:center;
+padding:12px;
+background:#f1f5f9;
+text-decoration:none;
+border-radius:8px;
+color:#111827;
+font-weight:bold;
+}
+
+@media(max-width:768px){
+
+.container{
+grid-template-columns:1fr;
+}
+
+.left,
+.right{
+padding:30px;
+}
+
+}
+
+</style>
+
+<div class="container">
+
+<div class="left">
+
+<h1>Welcome Back</h1>
+
+<p>
+Login to access your dashboard, manage your profile,
+and stay connected with our services.
+</p>
+
+<a href="#login" class="cta-btn">Login Now</a>
+
+<a href="#contact" class="cta-btn">Contact Us</a>
+
+</div>
+
+<div class="right">
+
+<h2 class="form-title">User Login</h2>
+
+<form id="login">
+
+<input type="email" placeholder="Email Address" required>
+
+<input type="password" placeholder="Password" required>
+
+<button type="submit" class="login-btn">
+Login
+</button>
+
+<div class="actions">
+
+<a href="#" class="action-link">
+Forgot Password
+</a>
+
+<a href="#" class="action-link">
+Create Account
+</a>
+
+</div>
+
+</form>
+
+<h2 class="form-title" style="margin-top:40px;">
+Contact Form
+</h2>
+
+<form id="contact">
+
+<input type="text" placeholder="Your Name" required>
+
+<input type="email" placeholder="Your Email" required>
+
+<textarea rows="4" placeholder="Your Message"></textarea>
+
+<button type="submit" class="contact-btn">
+Send Message
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+```
